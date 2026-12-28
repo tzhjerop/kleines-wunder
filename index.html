@@ -152,7 +152,7 @@ async function showVisitCount(){
  if(!isPublished){count.textContent="–";note.textContent="Der Live-Zähler ist nur auf der veröffentlichten Webseite aktiv.";return;}
  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),8000);
  try{
-  const r=await fetch(counterOrigin+"/counter/"+encodeURIComponent(counterPath)+".json",{...counterFetchOptions,signal:controller.signal});
+  const r=await fetch(counterOrigin+"/counter/"+encodeURIComponent(counterPath)+".json?start=2026-12-28",{...counterFetchOptions,signal:controller.signal});
   if(r.status===404){count.textContent="–";note.textContent="Noch keine Zählung verfügbar. Bitte später erneut versuchen.";return;}
   if(!r.ok)throw Error("counter unavailable");
   const data=await r.json();
