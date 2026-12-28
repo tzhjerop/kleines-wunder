@@ -72,6 +72,9 @@ header p{font-size:14px;line-height:1.3;margin:3px 0 0}
   .timeline-bottom{padding:6px 13px 9px}
 }
 #retry3d{font-size:11px;min-height:30px;padding:4px 10px}#retry3d[hidden]{display:none}
+#giftDedication{font:inherit;letter-spacing:inherit;color:inherit;background:transparent;border:0;border-radius:4px;padding:0;min-height:0;max-width:100%;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#giftDedication:focus-visible{outline:2px solid var(--rose);outline-offset:4px}
+#visitDialog{text-align:center}#visitDialog .big{font-size:clamp(34px,9vw,56px);color:var(--ink);font-weight:600;margin:12px 0}#visitDialog .actions{justify-content:center;margin-top:18px}
 </style></head><body><main>
 <div class="top"><div class="brand-group"><span class="brand">✦ &nbsp; Eine kleine Reise</span><span class="brand-names" id="giftNames">Deine Zeitreise</span></div><div class="tools"><select id="theme" aria-label="Erscheinungsbild"><option value="auto">◐ System</option><option value="light">☀ Hell</option><option value="dark">☾ Dunkel</option></select><button id="settings">⚙ Termin</button></div></div>
 <header><div class="sprig">❧ ♡ ❧</div><h1>Kleines Wunder</h1><p>Jeden Tag ein bisschen größer. Jeden Tag ein bisschen näher.</p></header>
@@ -83,8 +86,9 @@ header p{font-size:14px;line-height:1.3;margin:3px 0 0}
 <div class="stats"><div class="stat"><div class="kicker">Größe · Richtwert</div><div class="big" id="length"></div><div class="small" id="lengthType"></div></div><div class="stat"><div class="kicker">Gewicht · Richtwert</div><div class="big" id="weight"></div><div class="small">WHO-Referenzmedian, ab 14+0</div></div></div>
 <div class="timeline timeline-bottom"><div class="row"><strong class="kicker">Zeitreise</strong><span class="sub" id="selected-bottom"></span><button class="today" id="today-bottom">↶ Heute</button></div><div class="nav"><button id="prev-bottom" aria-label="Ein Tag zurück">‹</button><input id="slider-bottom" type="range" min="28" max="280" step="1" value="119" aria-label="Schwangerschaftstag auswählen (unterer Regler)"><button id="next-bottom" aria-label="Ein Tag vor">›</button></div><div class="ticks"><span>4+0</span><span>12+0</span><span>20+0</span><span>28+0</span><span>40+0</span></div></div></section>
 <section class="card progress"><div class="row"><strong id="trimester"></strong><span class="muted" id="remaining"></span></div><div class="bar" role="progressbar" aria-label="Schwangerschaftsfortschritt" aria-valuemin="0" aria-valuemax="280"><span id="fill"></span></div><div class="row small"><span id="pct"></span><span>40+0 Wochen</span></div></section>
-<footer id="giftDedication">♡ &nbsp; Jeder Tag ein kleines Wunder &nbsp; ♡</footer><p class="source">Die Größen und Gewichte sind gerundete Modellwerte, zwischen Referenzwochen interpoliert, keine Messwerte des Babys. Ab 20+0 wechselt die Längenmessung von Scheitel–Steiß auf Scheitel–Ferse. Quellen: <a href="https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/" target="_blank" rel="noopener noreferrer">NHS Wochenübersicht</a>, <a href="https://doi.org/10.1371/journal.pmed.1002220" target="_blank" rel="noopener noreferrer">WHO-Wachstumsstudie, Tabelle 11</a>. Die Vergleichsgrafiken werden proportional zum jeweiligen Längenrichtwert auf einer einheitlichen Skala dargestellt; es handelt sich nicht um reale Objektmessungen.</p></main>
+<footer><button id="giftDedication" type="button">♡ &nbsp; Jeder Tag ein kleines Wunder &nbsp; ♡</button></footer><p class="source">Die Größen und Gewichte sind gerundete Modellwerte, zwischen Referenzwochen interpoliert, keine Messwerte des Babys. Ab 20+0 wechselt die Längenmessung von Scheitel–Steiß auf Scheitel–Ferse. Quellen: <a href="https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/" target="_blank" rel="noopener noreferrer">NHS Wochenübersicht</a>, <a href="https://doi.org/10.1371/journal.pmed.1002220" target="_blank" rel="noopener noreferrer">WHO-Wachstumsstudie, Tabelle 11</a>. Die Vergleichsgrafiken werden proportional zum jeweiligen Längenrichtwert auf einer einheitlichen Skala dargestellt; es handelt sich nicht um reale Objektmessungen.</p><p class="source">Aufrufstatistik: <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer">GoatCounter</a> zählt Seitenaufrufe ohne Tracking-Cookies; Land und Region können aus der IP-Adresse geschätzt werden. Namen, Widmung und Geburtstermin werden nicht übermittelt.</p></main>
 <dialog id="dialog"><form method="dialog"><h2>Voraussichtlicher Geburtstermin</h2><p class="sub" id="giftDateHelp">Änderungen werden nur auf diesem Gerät im Browser gespeichert. Die Zeitreise startet jedes Mal automatisch am heutigen Schwangerschaftstag.</p><label for="due">Errechneter Geburtstermin</label><input id="due" type="date"><div class="actions"><button id="resetDemo" type="button">Standardtermin</button><button id="cancel" value="cancel">Abbrechen</button><button id="save" value="default">Speichern</button></div><p id="error" class="small" role="alert"></p></form></dialog>
+<dialog id="visitDialog" aria-labelledby="visitTitle"><h2 id="visitTitle">Seitenaufrufe</h2><p class="sub">Kleines Wunder · insgesamt</p><div class="big" id="visitCount" role="status" aria-live="polite">–</div><p class="small" id="visitNote">Seit Aktivierung der Statistik.</p><form method="dialog" class="actions"><button>Schließen</button></form></dialog>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -129,6 +133,34 @@ const modelWrapper="\u003c!DOCTYPE html>\u003chtml>\u003chead>\u003cmeta charset
 window.addEventListener("message",event=>{if(!modelFrame||event.source!==modelFrame.contentWindow)return;const m=event.data;if(m?.type==="kw3d-ready"){modelReady=true;$("modelStatus").textContent="3D-Ansicht · mit Tagesregler verbunden";$("modelStatus").dataset.state="ready";$("retry3d").hidden=true;syncModel()}else if(m?.type==="kw3d-synced"){if(Number.isFinite(m.fraction)){ $("modelStatus").dataset.position=String(m.fraction); }}else if(m?.type==="kw3d-error"){modelReady=false;$("modelStatus").textContent="3D-Ansicht konnte nicht geladen werden · neu laden oder Modell öffnen";$("modelStatus").dataset.state="error";$("retry3d").hidden=false}});
 function loadModel(){$("retry3d").hidden=true;let f=document.createElement("iframe");modelFrame=f;modelReady=false;f.title="Interaktives 3D-Modell: Entwicklungsstadien";f.referrerPolicy="no-referrer";f.allow="autoplay; fullscreen";f.allowFullscreen=true;f.setAttribute("sandbox","allow-scripts allow-same-origin allow-popups allow-forms");$("modelStatus").textContent="3D-Ansicht wird geladen …";$("modelStatus").dataset.state="loading";f.src="data:text/html;charset=utf-8,"+encodeURIComponent(modelWrapper);$("viewer").replaceChildren(f);setTimeout(()=>{if(modelFrame===f&&!modelReady&&$("modelStatus").dataset.state==="loading"){$("modelStatus").textContent="3D-Ansicht lädt noch";$("retry3d").hidden=false}},20000)}
 $("retry3d").onclick=loadModel;
+// Only send the single fixed, neutral page path. No gift fragment, title or referrer.
+const counterOrigin="https://tzhjerop.goatcounter.com", counterPath="/kleines-wunder/";
+const isPublished=location.protocol==="https:"&&location.hostname==="tzhjerop.github.io"&&[counterPath,counterPath+"index.html"].includes(location.pathname);
+const counterFetchOptions={credentials:"omit",referrerPolicy:"no-referrer",cache:"no-store"};
+if(isPublished) fetch(counterOrigin+"/count?p="+encodeURIComponent(counterPath),{...counterFetchOptions,mode:"no-cors"}).catch(()=>{});
+let dedicationTaps=0,lastDedicationTap=0;
+$("giftDedication").addEventListener("click",()=>{
+ const now=performance.now();
+ if(now-lastDedicationTap>1300) dedicationTaps=0;
+ lastDedicationTap=now;
+ if(++dedicationTaps===5){dedicationTaps=0;showVisitCount();}
+});
+async function showVisitCount(){
+ const dialog=$("visitDialog"), count=$("visitCount"), note=$("visitNote");
+ if(dialog.open)return;
+ count.textContent="…";note.textContent="Seit Aktivierung der Statistik.";dialog.showModal();
+ if(!isPublished){count.textContent="–";note.textContent="Der Live-Zähler ist nur auf der veröffentlichten Webseite aktiv.";return;}
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),8000);
+ try{
+  const r=await fetch(counterOrigin+"/counter/"+encodeURIComponent(counterPath)+".json",{...counterFetchOptions,signal:controller.signal});
+  if(r.status===404){count.textContent="–";note.textContent="Noch keine Zählung verfügbar. Bitte später erneut versuchen.";return;}
+  if(!r.ok)throw Error("counter unavailable");
+  const data=await r.json();
+  if(typeof data.count!=="string"||!/^[0-9][0-9.,\s]*$/.test(data.count))throw Error("invalid count");
+  count.textContent=data.count;note.textContent="Seit Aktivierung der Statistik · bis zu 4 Stunden verzögert.";
+ }catch{count.textContent="–";note.textContent="Der Zähler ist momentan nicht erreichbar.";}
+ finally{clearTimeout(timeout);}
+}
 render(currentDay());
 loadModel();
 </script></body></html>
