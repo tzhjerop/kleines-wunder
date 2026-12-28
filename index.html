@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="de" data-theme="auto"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light dark"><title>Kleines Wunder · Prototyp</title>
+<style>
+:root{color-scheme:light;--bg:#faf5eb;--paper:#fffaf4;--ink:#593d43;--text:#635452;--muted:#84736e;--line:#eadbd2;--rose:#ad5a6e;--rose2:#f6ddd9;--sage:#799780;--sage2:#e8eee1;--shadow:0 10px 40px #79594b12;--scene:#f7e5df;--track:#e6d9cd}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111a2b;--paper:#1b273b;--ink:#f2dce4;--text:#e1d7dd;--muted:#b9adb9;--line:#37435a;--rose:#f0a8ba;--rose2:#463447;--sage:#abcdb4;--sage2:#253b3c;--shadow:0 10px 40px #0003;--scene:#293246;--track:#39455a}
+@media(prefers-color-scheme:dark){:root[data-theme=auto]{color-scheme:dark;--bg:#111a2b;--paper:#1b273b;--ink:#f2dce4;--text:#e1d7dd;--muted:#b9adb9;--line:#37435a;--rose:#f0a8ba;--rose2:#463447;--sage:#abcdb4;--sage2:#253b3c;--shadow:0 10px 40px #0003;--scene:#293246;--track:#39455a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;transition:background .25s,color .25s}
+button,input,select{font:inherit}button,select{cursor:pointer;color:var(--ink)}button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:10px 16px;min-height:44px;font-weight:600}button:hover{border-color:var(--rose)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--rose);outline-offset:3px}button:disabled{opacity:.35;cursor:default}
+main{width:min(930px,100%);margin:auto;padding:18px 22px 32px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{letter-spacing:.13em;text-transform:uppercase;font-size:10px;font-weight:650;color:var(--sage)}.tools{display:flex;gap:8px;align-items:center}.tools select{background:var(--paper);border:1px solid var(--line);padding:10px 12px;border-radius:999px;font-size:13px;max-width:122px}.tools button{font-size:13px}
+header{text-align:center;padding:20px 0 15px}h1,h2,.hero-number,.big{font-family:Georgia,"Times New Roman",serif;color:var(--ink);font-weight:400}h1{font-size:clamp(38px,7vw,60px);margin:0 0 4px;line-height:1.04;letter-spacing:-.035em}header p{margin:8px 0 0;color:var(--muted)}.sprig{color:var(--sage);font-size:32px;line-height:1;letter-spacing:3px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);overflow:hidden}.date-line{display:flex;justify-content:space-between;align-items:center;padding:20px 22px 0;gap:8px}.kicker{color:var(--muted);font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}.today{background:var(--sage2);color:var(--sage);border-color:transparent;font-size:13px}
+.hero{text-align:center;padding:7px 20px 18px}.hero-number{font-size:clamp(32px,5vw,47px);letter-spacing:-.03em;line-height:1.15;margin:7px 0}.sub{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:1fr;gap:14px;padding:0 18px 18px}.panel{border:1px solid var(--line);border-radius:21px;padding:17px;min-width:0}.viewer{height:clamp(350px,56vw,550px);display:grid;place-items:center;position:relative;overflow:hidden;border-radius:16px;background:radial-gradient(ellipse at 50% 40%,var(--rose2),var(--scene));text-align:center}.viewer iframe{width:100%;height:100%;border:0}.viewer button{background:var(--paper);color:var(--ink);border:1px solid var(--line)}.viewer .load{padding:9px 16px;max-width:290px}.cube{font-size:44px;color:var(--rose);line-height:1.1;margin-bottom:12px}.small{font-size:11px;color:var(--muted);margin:7px 0 0}.modelcaption{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:8px;font-size:12px;color:var(--muted)}a{color:var(--rose);text-underline-offset:3px}.compare{text-align:center;background:linear-gradient(150deg,var(--paper),var(--sage2));display:flex;flex-direction:column;justify-content:center;align-items:center}.fruit{font-size:clamp(70px,12vw,130px);margin:3px 0;line-height:1.25;filter:drop-shadow(0 8px 10px #0001);transform:scale(var(--fruit-scale,1));transition:transform .28s}.compare h2{margin:0;font-size:30px;line-height:1.15}.compare p{margin:3px 0;color:var(--muted);font-size:13px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 18px 18px}.stat{padding:14px 16px;background:var(--bg);border-radius:18px;border:1px solid var(--line)}.big{font-size:29px;line-height:1.1;margin:4px 0}.timeline{padding:12px 22px 8px;border-top:0}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.nav{display:flex;align-items:center;gap:12px;margin:12px 0 0}.nav button{width:44px;padding:0;flex:none;font-size:24px}.nav input{width:100%;accent-color:var(--rose);cursor:pointer;height:36px;margin:0}.ticks{display:flex;justify-content:space-between;padding:1px 57px 0;color:var(--muted);font-size:10px}.progress{padding:17px 22px 20px;margin-top:14px}.bar{height:8px;margin:11px 0;background:var(--track);border-radius:99px;overflow:hidden}.bar>span{display:block;height:100%;background:var(--sage);border-radius:99px;transition:width .25s}.muted{color:var(--muted)}footer{text-align:center;margin:24px 0 14px;font:13px Georgia,serif;color:var(--muted);letter-spacing:.02em}.source{text-align:center;color:var(--muted);font-size:11px;margin:15px auto 0;max-width:660px}
+dialog{max-width:420px;width:calc(100% - 32px);border:1px solid var(--line);background:var(--paper);color:var(--text);padding:22px;border-radius:24px;box-shadow:var(--shadow)}dialog::backdrop{background:#0007}dialog h2{margin:0 0 5px}dialog input{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:12px;border-radius:12px;margin:10px 0 14px}.actions{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
+@media(max-width:620px){main{padding:12px 12px 24px}.brand{font-size:9px}.tools{gap:5px}.tools select{max-width:105px;padding:9px}.tools button{padding:9px 11px}.date-line{padding:15px 15px 0}.grid{grid-template-columns:1fr;gap:9px;padding:0 11px 11px}.panel{padding:12px}.viewer{height:clamp(310px,95vw,420px)}.compare{padding:17px 12px;display:grid;grid-template-columns:1fr;text-align:center;gap:14px;justify-items:center}.compare h2{font-size:25px}.stats{padding:0 11px 12px;gap:8px}.stat{padding:12px}.big{font-size:25px}.timeline{padding:10px 15px 8px}.progress{padding:13px 15px}.hero{padding-bottom:12px}.ticks{padding:0 53px}.source{font-size:10px}.top{gap:5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* Gemeinsame Größenskala und großzügige 3D-Ansicht */
+.brand-group{display:flex;flex-direction:column;gap:2px;min-width:0}
+.brand-names{font:400 21px/1.2 Georgia,"Times New Roman",serif;color:var(--ink);letter-spacing:-.02em}
+.compare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;text-align:left;align-items:center;padding:24px}
+.comparison-copy{padding:4px 12px}.compare .scale-explain{font-size:12px;margin-top:12px}
+.scale-stage{--scale-height:clamp(160px,35vw,270px);position:relative;width:min(100%,360px);height:calc(var(--scale-height) + 35px);margin:auto;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;background:linear-gradient(to top,var(--line) 1px,transparent 1px) left bottom 12px / 100% calc(var(--scale-height) / 5) repeat-y;border-radius:12px}
+.scale-ruler{display:flex;position:absolute;right:3px;bottom:12px;height:var(--scale-height);flex-direction:column;justify-content:space-between;font-size:10px;line-height:1;color:var(--muted);align-items:flex-end;pointer-events:none;width:35px}
+.scale-ruler span{background:var(--paper);padding:2px 3px;border-radius:3px;transform:translateY(-50%)}
+.scale-ruler span:last-child{transform:translateY(50%)}
+.fruit-display{display:flex;align-items:flex-end;justify-content:center;width:calc(100% - 34px);height:calc(var(--scale-height) * 1.024);margin-right:34px;overflow:visible}
+.fruit{font-size:max(1px,calc(var(--scale-height)*var(--fruit-scale,0.24)));line-height:1;width:1em;height:1em;flex:none;margin:0;transform:none;transition:font-size .18s ease;filter:drop-shadow(0 3px 4px #0001);display:grid;place-items:center}
+.fruit svg{display:block;width:100%;height:100%}
+@media(max-width:620px){.brand-names{font-size:17px}.compare{grid-template-columns:1fr;text-align:center;gap:14px;padding:17px 12px}.comparison-copy{padding:0 6px}.scale-stage{--scale-height:clamp(165px,53vw,220px);width:min(100%,300px)}}
+.timeline-bottom{padding:18px 22px 20px;border-top:1px solid var(--line)}@media(max-width:620px){.timeline-bottom{padding:15px 15px 17px}}
+/* Kompakter Kopf und Bedienelemente, 3D-Fläche unverändert */
+main{padding-top:8px}
+.top{gap:10px}
+.brand-group{gap:0}
+.brand-names{font-size:18px}
+.tools{gap:6px}
+.tools select,.tools button{font-size:12px;padding:5px 10px;min-height:32px}
+header{padding:7px 0 11px;line-height:1.15}
+.sprig{display:inline-block;font-size:19px;vertical-align:middle;letter-spacing:1px;margin-right:8px}
+h1{display:inline-block;vertical-align:middle;font-size:clamp(31px,5.2vw,45px);line-height:1.1;margin:0}
+header p{font-size:14px;line-height:1.3;margin:3px 0 0}
+.date-line{padding:8px 18px 0}
+.kicker{font-size:11px;line-height:1.25}
+.today{font-size:12px;min-height:32px;padding:5px 12px}
+.timeline{padding:3px 18px 3px}
+.timeline .sub{font-size:12px;line-height:1.25}
+.nav{gap:9px;margin:3px 0 0}
+.nav button{min-height:34px;width:34px;font-size:20px;line-height:1}
+.nav input{height:30px}
+.ticks{padding:0 43px;font-size:10px;line-height:1.2}
+.hero{text-align:center;padding:2px 15px 9px}
+.hero-number{font-size:clamp(29px,4.1vw,38px);line-height:1.13;margin:3px 0}
+.hero .sub{font-size:12px;line-height:1.3}
+.timeline-bottom{padding:9px 18px 11px}
+@media(max-width:620px){
+  main{padding-top:6px}
+  .brand-names{font-size:16px}
+  .tools select,.tools button{min-height:40px;padding:6px 9px}
+  header{padding:4px 0 8px}
+  .sprig{font-size:16px;margin-right:4px;letter-spacing:0}
+  h1{font-size:clamp(27px,7vw,34px)}
+  header p{font-size:12px}
+  .date-line{padding:5px 13px 0}
+  .today{min-height:40px;padding:5px 10px}
+  .timeline{padding:0 13px 3px}
+  .nav{gap:6px;margin:1px 0 0}
+  .nav button{min-height:44px;width:44px}
+  .nav input{height:36px}
+  .ticks{padding:0 50px}
+  .hero{padding:1px 10px 7px}
+  .hero-number{font-size:30px}
+  .timeline-bottom{padding:6px 13px 9px}
+}
+#retry3d{font-size:11px;min-height:30px;padding:4px 10px}#retry3d[hidden]{display:none}
+</style></head><body><main>
+<div class="top"><div class="brand-group"><span class="brand">✦ &nbsp; Eine kleine Reise</span><span class="brand-names" id="giftNames">Deine Zeitreise</span></div><div class="tools"><select id="theme" aria-label="Erscheinungsbild"><option value="auto">◐ System</option><option value="light">☀ Hell</option><option value="dark">☾ Dunkel</option></select><button id="settings">⚙ Termin</button></div></div>
+<header><div class="sprig">❧ ♡ ❧</div><h1>Kleines Wunder</h1><p>Jeden Tag ein bisschen größer. Jeden Tag ein bisschen näher.</p></header>
+<section class="card" aria-label="Deine Zeitreise">
+<div class="date-line"><span class="kicker" id="date">Beispielansicht</span><button class="today" id="today">↶ Heute</button></div><div class="timeline"><div class="row"><strong class="kicker">Zeitreise</strong><span class="sub" id="selected"></span></div><div class="nav"><button id="prev" aria-label="Ein Tag zurück">‹</button><input id="slider" type="range" min="28" max="280" step="1" value="119" aria-label="Schwangerschaftstag auswählen"><button id="next" aria-label="Ein Tag vor">›</button></div><div class="ticks"><span>4+0</span><span>12+0</span><span>20+0</span><span>28+0</span><span>40+0</span></div></div>
+<div class="hero"><div class="hero-number" id="age" aria-live="polite"></div><div class="sub" id="dayNote">Schwangerschaftsalter · Beispielansicht</div></div>
+<div class="grid"><section class="panel"><div class="kicker">Das kleine Wunder · 3D</div><div class="viewer" id="viewer"><div class="load"><div class="cube">◇</div><p class="small" role="status">Die 3D-Ansicht wird geladen …</p></div></div><div class="modelcaption"><span id="modelStatus" role="status">3D-Ansicht wird geladen …</span><button id="retry3d" hidden>Erneut laden</button><a target="_blank" rel="noopener noreferrer" href="https://sketchfab.com/3d-models/human-fetus-stages-of-fetal-development-db86ba90c4d3400f8fada9ffa8bf3c55">arloopa ↗</a></div><p class="small">3D-Viewer von Sketchfab wird beim Seitenaufruf geladen. Die Darstellung ist illustrativ, die Tageswerte werden separat berechnet.</p></section>
+<section class="panel compare"><div class="comparison-copy"><div class="kicker">Ungefähr so groß wie</div><h2 id="comparison"></h2><p id="compareNote">Anschaulicher Größenvergleich</p><p class="scale-explain">Alle Objekte auf derselben relativen Skala.<br>Von wenigen Millimetern bis zu etwa 50 cm.</p></div><div class="scale-stage" aria-label="Größenvergleich auf einer einheitlichen Skala"><div class="scale-ruler" aria-hidden="true"><span>50 cm</span><span>40</span><span>30</span><span>20</span><span>10</span><span>0</span></div><div class="fruit-display"><div class="fruit" id="fruit" aria-hidden="true"></div></div></div></section></div>
+<div class="stats"><div class="stat"><div class="kicker">Größe · Richtwert</div><div class="big" id="length"></div><div class="small" id="lengthType"></div></div><div class="stat"><div class="kicker">Gewicht · Richtwert</div><div class="big" id="weight"></div><div class="small">WHO-Referenzmedian, ab 14+0</div></div></div>
+<div class="timeline timeline-bottom"><div class="row"><strong class="kicker">Zeitreise</strong><span class="sub" id="selected-bottom"></span></div><div class="nav"><button id="prev-bottom" aria-label="Ein Tag zurück">‹</button><input id="slider-bottom" type="range" min="28" max="280" step="1" value="119" aria-label="Schwangerschaftstag auswählen (unterer Regler)"><button id="next-bottom" aria-label="Ein Tag vor">›</button></div><div class="ticks"><span>4+0</span><span>12+0</span><span>20+0</span><span>28+0</span><span>40+0</span></div></div></section>
+<section class="card progress"><div class="row"><strong id="trimester"></strong><span class="muted" id="remaining"></span></div><div class="bar" role="progressbar" aria-label="Schwangerschaftsfortschritt" aria-valuemin="0" aria-valuemax="280"><span id="fill"></span></div><div class="row small"><span id="pct"></span><span>40+0 Wochen</span></div></section>
+<footer id="giftDedication">♡ &nbsp; Jeder Tag ein kleines Wunder &nbsp; ♡</footer><p class="source">Die Größen und Gewichte sind gerundete Modellwerte, zwischen Referenzwochen interpoliert, keine Messwerte des Babys. Ab 20+0 wechselt die Längenmessung von Scheitel–Steiß auf Scheitel–Ferse. Quellen: <a href="https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/" target="_blank" rel="noopener noreferrer">NHS Wochenübersicht</a>, <a href="https://doi.org/10.1371/journal.pmed.1002220" target="_blank" rel="noopener noreferrer">WHO-Wachstumsstudie, Tabelle 11</a>. Die Vergleichsgrafiken werden proportional zum jeweiligen Längenrichtwert auf einer einheitlichen Skala dargestellt; es handelt sich nicht um reale Objektmessungen.</p></main>
+<dialog id="dialog"><form method="dialog"><h2>Voraussichtlicher Geburtstermin</h2><p class="sub" id="giftDateHelp">Änderungen werden nur auf diesem Gerät im Browser gespeichert. Die Zeitreise startet jedes Mal automatisch am heutigen Schwangerschaftstag.</p><label for="due">Errechneter Geburtstermin</label><input id="due" type="date"><div class="actions"><button id="resetDemo" type="button">Standardtermin</button><button id="cancel" value="cancel">Abbrechen</button><button id="save" value="default">Speichern</button></div><p id="error" class="small" role="alert"></p></form></dialog>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const read=k=>{try{return localStorage.getItem(k)}catch{return null}},write=(k,v)=>{try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch{}};
+const theme=$("theme");theme.value=read("kw-theme")||"auto";document.documentElement.dataset.theme=theme.value;theme.addEventListener("change",()=>{document.documentElement.dataset.theme=theme.value;write("kw-theme",theme.value)});
+const DAY=86400000,MIN=28,MAX=280;
+const clamp=n=>Math.max(MIN,Math.min(MAX,n));const todayDay=()=>{let t=new Date();return Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/DAY};
+const dateDay=s=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(s||""))return null;let n=Date.parse(s+"T00:00:00Z");return Number.isFinite(n)&&new Date(n).toISOString().slice(0,10)===s?n/DAY:null};
+// Personalisierung aus dem URL-Fragment; es wird nicht an den Host übermittelt.
+function readGift(){
+ const p=new URLSearchParams(location.hash.slice(1));
+ const clean=(v,max)=>typeof v==="string"?v.replace(/[\u0000-\u001f\u007f]/g,"").trim().slice(0,max):"";
+ const to=clean(p.get("to"),80),from=clean(p.get("from"),60),due=p.get("due");
+ if(!to||!from||dateDay(due)===null)return null;
+ return {to,from,due};
+}
+const gift=readGift(),DEFAULT_DUE=gift?.due??null;
+const dueKey="kw-due-v2:"+ (gift?encodeURIComponent(JSON.stringify([gift.to,gift.from,gift.due])):"neutral");
+const savedDue=read(dueKey);
+let due=dateDay(savedDue)===null?DEFAULT_DUE:savedDue,dueDay=dateDay(due),selected=119;
+if(gift){
+ $("giftNames").textContent=gift.to;
+ $("giftDedication").textContent="♡  Ein Geschenk von "+gift.from+" an "+gift.to+"  ♡";
+ $("giftDateHelp").textContent="Voreinstellung aus dem Geschenk-Link: "+new Intl.DateTimeFormat("de-DE",{dateStyle:"long",timeZone:"UTC"}).format(new Date(dateDay(DEFAULT_DUE)*DAY))+". Änderungen werden nur auf diesem Gerät im Browser gespeichert. Die Zeitreise startet jedes Mal automatisch am heutigen Schwangerschaftstag.";
+}
+$("resetDemo").textContent=gift?"Standardtermin":"Beispielmodus";
+let modelFrame=null,modelReady=false;function syncModel(){if(modelFrame&&modelReady)modelFrame.contentWindow?.postMessage({type:"kw3d-stage",fraction:(selected-MIN)/(MAX-MIN)},"*")}
+function currentDay(){return dueDay===null?119:clamp(280-(dueDay-todayDay()))}
+function interp(anchors,d){const w=d/7;if(w<anchors[0][0])return null;for(let i=1;i<anchors.length;i++){let [b,y]=anchors[i],[a,x]=anchors[i-1];if(w<=b)return x+(y-x)*(w-a)/(b-a)}return anchors.at(-1)[1]}
+const crl=[[4,.2],[6,.6],[8,1.6],[9,2.2],[10,3],[12,5.4],[14,8.5],[16,11.6],[17,12],[18,14.2],[19,15.3]];
+const total=[[20,25.6],[24,30],[28,37.6],[32,42.4],[36,47.4],[40,51.2]];
+const weights=[[14,90],[15,114],[16,144],[17,179],[18,222],[19,272],[20,330],[21,398],[22,476],[23,565],[24,665],[25,778],[28,1189],[34,2312],[36,2745],[37,2966],[38,3186],[39,3403],[40,3617]];
+const comparisons=[[4,"Mohnsamen","✦"],[6,"Erbse","🟢"],[8,"Himbeere","🫐"],[9,"Erdbeere","🍓"],[10,"Aprikose","🍑"],[12,"Pflaume","🟣"],[14,"Kiwi","🥝"],[16,"Avocado","🥑"],[17,"Granatapfel","🍎"],[18,"Paprika","🫑"],[19,"Fleischtomate","🍅"],[20,"Banane","🍌"],[24,"Maiskolben","🌽"],[28,"Aubergine","🍆"],[32,"Stangensellerie","🥬"],[36,"Romanasalat","🥬"],[40,"Kürbis","🎃"]];
+const fmt=(n,d=0)=>n.toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d});
+function render(day){selected=clamp(day);let w=Math.floor(selected/7),d=selected%7;let active=selected===currentDay();$("slider").value=selected;$("slider-bottom").value=selected;$("age").textContent=w+" Wochen, "+d+(d===1?" Tag":" Tage");$("selected").textContent=w+" + "+d+" SSW";$("selected-bottom").textContent=$("selected").textContent;$("date").textContent=dueDay===null?(active?"Beispielansicht · 17+0":"Beispielansicht") : new Intl.DateTimeFormat("de-DE",{dateStyle:"full",timeZone:"UTC"}).format(new Date((dueDay-280+selected)*DAY));$("dayNote").textContent=dueDay===null?"Beispielmodus · Termin noch nicht hinterlegt":active?"Heute · Dein Schwangerschaftstag":"Zeitreise · "+(selected<currentDay()?"Vergangenheit":"Vorschau");
+const lng=interp(selected<140?crl:total,selected);$("length").textContent=lng<1?"ca. "+fmt(lng*10,1)+" mm":"ca. "+fmt(lng,1)+" cm";$("lengthType").textContent=selected<140?"Scheitel–Steiß":"Scheitel–Ferse";const weight=interp(weights,selected);$("weight").textContent=weight===null?"–":weight<1000?"ca. "+fmt(Math.round(weight/10)*10)+" g":"ca. "+fmt(weight/1000,1)+" kg";
+const c=comparisons.filter(x=>x[0]<=w).at(-1);const fruit=$("fruit");fruit.textContent=c[2];if(c[1]==="Granatapfel"){fruit.innerHTML=`<svg width="1em" height="1em" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="p" cx="30%" cy="28%" r="80%"><stop stop-color="#f8a08f"/><stop offset=".55" stop-color="#ce5465"/><stop offset="1" stop-color="#943b56"/></radialGradient></defs><path fill="#9b4357" d="M47 29 42 13 53 20 60 8 68 20 80 13 76 30Z"/><path fill="url(#p)" d="M60 25C91 22 107 44 106 69 105 94 87 108 60 108 34 108 14 92 14 66 14 40 33 23 60 25Z"/><ellipse cx="39" cy="50" rx="8" ry="15" fill="#ffd7c4" opacity=".23" transform="rotate(32 39 50)"/></svg>`}else if(c[1]==="Mohnsamen"){fruit.innerHTML=`<svg viewBox="0 0 100 100"><ellipse fill="#645060" cx="50" cy="50" rx="35" ry="48" transform="rotate(-25 50 50)"/></svg>`}else if(c[1]==="Erbse"){fruit.innerHTML=`<svg viewBox="0 0 100 100"><defs><radialGradient id="pea" cx="28%" cy="24%" r="80%"><stop stop-color="#b5d77f"/><stop offset="1" stop-color="#538842"/></radialGradient></defs><circle fill="url(#pea)" cx="50" cy="50" r="49"/></svg>`}else if(c[1]==="Himbeere"){fruit.innerHTML=`<svg viewBox="0 0 100 100"><g fill="#c94c6b" stroke="#a43c57" stroke-width="1"><circle cx="31" cy="25" r="22"/><circle cx="68" cy="26" r="22"/><circle cx="21" cy="50" r="20"/><circle cx="50" cy="42" r="23"/><circle cx="80" cy="50" r="20"/><circle cx="35" cy="75" r="21"/><circle cx="65" cy="69" r="22"/><circle cx="49" cy="86" r="14"/></g></svg>`}$("comparison").textContent=c[1];$("compareNote").textContent="Längenrichtwert: "+(lng<1?fmt(lng*10,1)+" mm":fmt(lng,1)+" cm");$("fruit").style.setProperty("--fruit-scale",String(lng/50));$("trimester").textContent=selected<91?"1. Trimester":selected<196?"2. Trimester":"3. Trimester";
+$("remaining").textContent=selected===280?"Errechneter Termin":"Noch "+(280-selected)+" Tage";$("fill").style.width=(selected/280*100)+"%";$("pct").textContent=Math.round(selected/280*100)+" % der Reise";$("fill").parentElement.setAttribute("aria-valuenow",selected);$("prev").disabled=$("prev-bottom").disabled=selected===MIN;$("next").disabled=$("next-bottom").disabled=selected===MAX;syncModel()}
+for(const suffix of ["","-bottom"]){$("slider"+suffix).addEventListener("input",e=>render(Number(e.target.value)));$("prev"+suffix).onclick=()=>render(selected-1);$("next"+suffix).onclick=()=>render(selected+1);}$("today").onclick=()=>render(currentDay());
+$("settings").onclick=()=>{$("due").value=due||"";$("error").textContent="";$("dialog").showModal()};$("save").onclick=e=>{const v=$("due").value,n=dateDay(v);if(n===null){e.preventDefault();$("error").textContent="Bitte wähle ein Datum.";return}due=v;dueDay=n;write(dueKey,due);render(currentDay())};$("resetDemo").onclick=()=>{due=DEFAULT_DUE;dueDay=dateDay(due);write(dueKey,null);$("dialog").close();render(currentDay())};
+const modelWrapper="\u003c!DOCTYPE html>\u003chtml>\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"referrer\" content=\"no-referrer\">\u003cstyle>html,body{margin:0;width:100%;height:100%;background:#000;overflow:hidden}iframe{display:block;width:100%;height:100%;border:0}\u003c/style>\u003c/head>\u003cbody>\n\u003ciframe id=\"sf\" title=\"Interactive 3D model by arloopa\" allow=\"autoplay; fullscreen\" allowfullscreen referrerpolicy=\"no-referrer\">\u003c/iframe>\n\u003cscript src=\"https://static.sketchfab.com/api/sketchfab-viewer-1.12.1.js\">\u003c/script>\n\u003cscript>\n\"use strict\";\nconst send=(type,extra={})=>parent.postMessage({type,...extra},\"*\");\nlet api=null,duration=0,ready=false,busy=false,pending=null;\nfunction apply(){if(!ready||busy||pending===null)return;const fraction=pending;pending=null;busy=true;api.pause(()=>api.seekTo(Math.min(duration-.001,Math.max(0,duration*fraction)),err=>{busy=false;if(err){send(\"kw3d-error\");return}send(\"kw3d-synced\",{fraction});apply()}))}\nwindow.addEventListener(\"message\",event=>{if(event.source!==parent||event.data?.type!==\"kw3d-stage\"||!Number.isFinite(event.data.fraction))return;pending=Math.max(0,Math.min(1,event.data.fraction));apply()});\ntry{const client=new Sketchfab(\"1.12.1\",document.getElementById(\"sf\"));client.init(\"db86ba90c4d3400f8fada9ffa8bf3c55\",{autostart:1,autospin:0.12,camera:0,success(instance){api=instance;api.addEventListener(\"viewerready\",()=>{api.getAnimations((error,animations)=>{const a=animations?.find(v=>v[0]===\"3094add9f87c4d0fb71462aebd3d21f9\");if(error||!a||!Number.isFinite(a[2])||a[2]\u003c=0){send(\"kw3d-error\");return}duration=a[2];api.setCurrentAnimationByUID(a[0],err=>{if(err){send(\"kw3d-error\");return}api.pause(err=>{if(err){send(\"kw3d-error\");return}ready=true;send(\"kw3d-ready\",{duration});apply()})})})});api.start()},error(){send(\"kw3d-error\")}})}catch(e){send(\"kw3d-error\")}\n\u003c/script>\u003c/body>\u003c/html>";
+window.addEventListener("message",event=>{if(!modelFrame||event.source!==modelFrame.contentWindow)return;const m=event.data;if(m?.type==="kw3d-ready"){modelReady=true;$("modelStatus").textContent="3D-Ansicht · mit Tagesregler verbunden";$("modelStatus").dataset.state="ready";$("retry3d").hidden=true;syncModel()}else if(m?.type==="kw3d-synced"){if(Number.isFinite(m.fraction)){ $("modelStatus").dataset.position=String(m.fraction); }}else if(m?.type==="kw3d-error"){modelReady=false;$("modelStatus").textContent="3D-Ansicht konnte nicht geladen werden · neu laden oder Modell öffnen";$("modelStatus").dataset.state="error";$("retry3d").hidden=false}});
+function loadModel(){$("retry3d").hidden=true;let f=document.createElement("iframe");modelFrame=f;modelReady=false;f.title="Interaktives 3D-Modell: Entwicklungsstadien";f.referrerPolicy="no-referrer";f.allow="autoplay; fullscreen";f.allowFullscreen=true;f.setAttribute("sandbox","allow-scripts allow-same-origin allow-popups allow-forms");$("modelStatus").textContent="3D-Ansicht wird geladen …";$("modelStatus").dataset.state="loading";f.src="data:text/html;charset=utf-8,"+encodeURIComponent(modelWrapper);$("viewer").replaceChildren(f);setTimeout(()=>{if(modelFrame===f&&!modelReady&&$("modelStatus").dataset.state==="loading"){$("modelStatus").textContent="3D-Ansicht lädt noch";$("retry3d").hidden=false}},20000)}
+$("retry3d").onclick=loadModel;
+render(currentDay());
+loadModel();
+</script></body></html>
+
+
+
+
+
+
