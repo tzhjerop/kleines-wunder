@@ -134,8 +134,8 @@ window.addEventListener("message",event=>{if(!modelFrame||event.source!==modelFr
 function loadModel(){$("retry3d").hidden=true;let f=document.createElement("iframe");modelFrame=f;modelReady=false;f.title="Interaktives 3D-Modell: Entwicklungsstadien";f.referrerPolicy="no-referrer";f.allow="autoplay; fullscreen";f.allowFullscreen=true;f.setAttribute("sandbox","allow-scripts allow-same-origin allow-popups allow-forms");$("modelStatus").textContent="3D-Ansicht wird geladen …";$("modelStatus").dataset.state="loading";f.src="data:text/html;charset=utf-8,"+encodeURIComponent(modelWrapper);$("viewer").replaceChildren(f);setTimeout(()=>{if(modelFrame===f&&!modelReady&&$("modelStatus").dataset.state==="loading"){$("modelStatus").textContent="3D-Ansicht lädt noch";$("retry3d").hidden=false}},20000)}
 $("retry3d").onclick=loadModel;
 // Only send the single fixed, neutral page path. No gift fragment, title or referrer.
-const counterOrigin="https://tzhjerop.goatcounter.com", counterPath="/kleines-wunder/";
-const isPublished=location.protocol==="https:"&&location.hostname==="tzhjerop.github.io"&&[counterPath,counterPath+"index.html"].includes(location.pathname);
+const counterOrigin="https://tzhjerop.goatcounter.com", counterPath="/kleines-wunder";
+const isPublished=location.protocol==="https:"&&location.hostname==="tzhjerop.github.io"&&[counterPath,counterPath+"/",counterPath+"/index.html"].includes(location.pathname);
 const counterFetchOptions={credentials:"omit",referrerPolicy:"no-referrer",cache:"no-store"};
 if(isPublished) fetch(counterOrigin+"/count?p="+encodeURIComponent(counterPath),{...counterFetchOptions,mode:"no-cors"}).catch(()=>{});
 let dedicationTaps=0,lastDedicationTap=0;
