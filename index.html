@@ -102,9 +102,9 @@ header p{font-size:14px;line-height:1.3;margin:3px 0 0}
 <div class="stats"><div class="stat"><div class="kicker">Größe · Richtwert</div><div class="big" id="length"></div><div class="small" id="lengthType"></div></div><div class="stat"><div class="kicker">Gewicht · Richtwert</div><div class="big" id="weight"></div><div class="small">WHO-Referenzmedian, ab 14+0</div></div></div>
 <div class="timeline timeline-bottom"><div class="row"><strong class="kicker">Zeitreise</strong><span class="sub" id="selected-bottom"></span><button class="today" id="today-bottom">↶ Heute</button></div><div class="nav"><button id="prev-bottom" aria-label="Ein Tag zurück">‹</button><input id="slider-bottom" type="range" min="28" max="280" step="1" value="119" aria-label="Schwangerschaftstag auswählen (unterer Regler)"><button id="next-bottom" aria-label="Ein Tag vor">›</button></div><div class="ticks"><span>4+0</span><span>12+0</span><span>20+0</span><span>28+0</span><span>40+0</span></div></div></section>
 <section class="card progress"><div class="row"><strong id="trimester"></strong><span class="muted" id="remaining"></span></div><div class="bar" role="progressbar" aria-label="Schwangerschaftsfortschritt" aria-valuemin="0" aria-valuemax="280"><span id="fill"></span></div><div class="row small"><span id="pct"></span><span>40+0 Wochen</span></div><div class="development" aria-labelledby="developmentTitle"><div class="row"><h2 id="developmentTitle">So entwickelt sich das Baby</h2><span class="kicker" id="developmentWeek"></span></div><ul id="developmentList" class="development-list"></ul><p class="development-meta">Typische Entwicklung in dieser Phase; der Zeitpunkt kann individuell abweichen. Keine Aussage über den tatsächlichen Entwicklungsstand. Quellen: <a id="developmentSource" target="_blank" rel="noopener noreferrer">NHS</a> · <a href="https://medlineplus.gov/ency/article/002398.htm" target="_blank" rel="noopener noreferrer">MedlinePlus</a> · <a id="developmentMayo" target="_blank" rel="noopener noreferrer">Mayo Clinic</a></p></div></section>
-<footer><button id="giftDedication" type="button">♡ &nbsp; Jeder Tag ein kleines Wunder &nbsp; ♡</button></footer><p class="source">Die Größen und Gewichte sind gerundete Modellwerte, zwischen Referenzwochen interpoliert, keine Messwerte des Babys. Ab 20+0 wechselt die Längenmessung von Scheitel–Steiß auf Scheitel–Ferse. Quellen: <a href="https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/" target="_blank" rel="noopener noreferrer">NHS Wochenübersicht</a>, <a href="https://doi.org/10.1371/journal.pmed.1002220" target="_blank" rel="noopener noreferrer">WHO-Wachstumsstudie, Tabelle 11</a>. Die Vergleichsgrafiken werden proportional zum jeweiligen Längenrichtwert auf einer einheitlichen Skala dargestellt; es handelt sich nicht um reale Objektmessungen.</p><p class="source">Aufrufstatistik: <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer">GoatCounter</a> zählt Seitenaufrufe ohne Tracking-Cookies; Land und Region können aus der IP-Adresse geschätzt werden. Namen, Widmung und Geburtstermin werden nicht übermittelt.</p><!-- Bei jeder Veröffentlichung die Versionsnummer erhöhen. --><p class="version" aria-label="Version 1.0.10">v1.0.10</p></main>
+<footer><button id="giftDedication" type="button">♡ &nbsp; Jeder Tag ein kleines Wunder &nbsp; ♡</button></footer><p class="source">Die Größen und Gewichte sind gerundete Modellwerte, zwischen Referenzwochen interpoliert, keine Messwerte des Babys. Ab 20+0 wechselt die Längenmessung von Scheitel–Steiß auf Scheitel–Ferse. Quellen: <a href="https://www.nhs.uk/best-start-in-life/pregnancy/week-by-week-guide-to-pregnancy/" target="_blank" rel="noopener noreferrer">NHS Wochenübersicht</a>, <a href="https://doi.org/10.1371/journal.pmed.1002220" target="_blank" rel="noopener noreferrer">WHO-Wachstumsstudie, Tabelle 11</a>. Die Vergleichsgrafiken werden proportional zum jeweiligen Längenrichtwert auf einer einheitlichen Skala dargestellt; es handelt sich nicht um reale Objektmessungen.</p><p class="source">Aufrufstatistik: <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer">GoatCounter</a> zählt Seitenaufrufe ohne Tracking-Cookies; Land und Region können aus der IP-Adresse geschätzt werden; Browser und Betriebssystem können erfasst werden. Freigegebene Geschenklinks zählen unter einer neutralen Kennung, alle anderen allgemein. Namen, Widmung und Geburtstermin werden nicht übermittelt.</p><!-- Bei jeder Veröffentlichung die Versionsnummer erhöhen. --><p class="version" aria-label="Version 1.0.11">v1.0.11</p></main>
 <dialog id="dialog"><form method="dialog"><h2>Voraussichtlicher Geburtstermin</h2><p class="sub" id="giftDateHelp">Änderungen werden nur auf diesem Gerät im Browser gespeichert. Die Zeitreise startet jedes Mal automatisch am heutigen Schwangerschaftstag.</p><label for="due">Errechneter Geburtstermin</label><input id="due" type="date"><div class="actions"><button id="resetDemo" type="button">Standardtermin</button><button id="cancel" value="cancel">Abbrechen</button><button id="save" value="default">Speichern</button></div><p id="error" class="small" role="alert"></p></form></dialog>
-<dialog id="visitDialog" aria-labelledby="visitTitle"><h2 id="visitTitle">Seitenaufrufe</h2><p class="sub">Kleines Wunder · insgesamt</p><div class="big" id="visitCount" role="status" aria-live="polite">–</div><p class="small" id="visitNote">Seit Aktivierung der Statistik.</p><form method="dialog" class="actions"><button>Schließen</button></form></dialog>
+<dialog id="visitDialog" aria-labelledby="visitTitle"><h2 id="visitTitle">Seitenaufrufe</h2><p class="sub" id="visitScope">Kleines Wunder · Aufrufe</p><div class="big" id="visitCount" role="status" aria-live="polite">–</div><p class="small" id="visitNote">Seit Aktivierung der Statistik.</p><form method="dialog" class="actions"><button>Schließen</button></form></dialog>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -841,11 +841,31 @@ const modelWrapper="\u003c!DOCTYPE html>\u003chtml>\u003chead>\u003cmeta charset
 window.addEventListener("message",event=>{if(!modelFrame||event.source!==modelFrame.contentWindow)return;const m=event.data;if(m?.type==="kw3d-ready"){modelReady=true;$("modelStatus").textContent="3D-Ansicht · mit Tagesregler verbunden";$("modelStatus").dataset.state="ready";$("retry3d").hidden=true;syncModel()}else if(m?.type==="kw3d-synced"){if(Number.isFinite(m.fraction)){ $("modelStatus").dataset.position=String(m.fraction); }}else if(m?.type==="kw3d-error"){modelReady=false;$("modelStatus").textContent="3D-Ansicht konnte nicht geladen werden · neu laden oder Modell öffnen";$("modelStatus").dataset.state="error";$("retry3d").hidden=false}});
 function loadModel(){$("retry3d").hidden=true;let f=document.createElement("iframe");modelFrame=f;modelReady=false;f.title="Interaktives 3D-Modell: Entwicklungsstadien";f.referrerPolicy="no-referrer";f.allow="autoplay; fullscreen";f.allowFullscreen=true;f.setAttribute("sandbox","allow-scripts allow-same-origin allow-popups allow-forms");$("modelStatus").textContent="3D-Ansicht wird geladen …";$("modelStatus").dataset.state="loading";f.src="data:text/html;charset=utf-8,"+encodeURIComponent(modelWrapper);$("viewer").replaceChildren(f);setTimeout(()=>{if(modelFrame===f&&!modelReady&&$("modelStatus").dataset.state==="loading"){$("modelStatus").textContent="3D-Ansicht lädt noch";$("retry3d").hidden=false}},20000)}
 $("retry3d").onclick=loadModel;
-// Only send the single fixed, neutral page path. No gift fragment, title or referrer.
-const counterOrigin="https://tzhjerop.goatcounter.com", counterPath="/kleines-wunder";
-const isPublished=location.protocol==="https:"&&location.hostname==="tzhjerop.github.io"&&[counterPath,counterPath+"/",counterPath+"/index.html"].includes(location.pathname);
+// Only fixed, neutral paths leave the browser. The previous mixed counter stays as historical data.
+const counterOrigin="https://tzhjerop.goatcounter.com", basePath="/kleines-wunder";
+const generalCounterPath=basePath+"/allgemein";
+const counterStart="2026-12-29";
+const isPublished=location.protocol==="https:"&&location.hostname==="tzhjerop.github.io"&&[basePath,basePath+"/",basePath+"/index.html"].includes(location.pathname);
+// Locally match only explicitly registered gifts. This is classification, not authentication.
+// A slow digest avoids publishing the original gift fields. Future gifts should use a random id in the fragment.
+const registeredGiftCounters=Object.freeze({
+ "cd5f08717eb5bb28dabf2fff4b18cbdea425af6eb48add3e8682d9d4152ec455": basePath+"/geschenk-01"
+});
+async function resolveCounterPath(){
+ if(!gift||!globalThis.crypto?.subtle)return generalCounterPath;
+ try{
+  const id=new URLSearchParams(location.hash.slice(1)).get("id")||"";
+  if(id&&!/^[a-zA-Z0-9_-]{22,80}$/.test(id))return generalCounterPath;
+  const encoder=new TextEncoder(), canonical=JSON.stringify([gift.to,gift.from,gift.due,id]);
+  const key=await crypto.subtle.importKey("raw",encoder.encode(canonical),"PBKDF2",false,["deriveBits"]);
+  const bits=await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:encoder.encode("kw-gift-counter-v1"),iterations:310000},key,256);
+  const digest=Array.from(new Uint8Array(bits),byte=>byte.toString(16).padStart(2,"0")).join("");
+  return registeredGiftCounters[digest]||generalCounterPath;
+ }catch{return generalCounterPath;}
+}
 const counterFetchOptions={credentials:"omit",referrerPolicy:"no-referrer",cache:"no-store"};
-if(isPublished) fetch(counterOrigin+"/count?p="+encodeURIComponent(counterPath),{...counterFetchOptions,mode:"no-cors"}).catch(()=>{});
+const counterPathPromise=isPublished?resolveCounterPath():Promise.resolve(generalCounterPath);
+if(isPublished) counterPathPromise.then(path=>fetch(counterOrigin+"/count?p="+encodeURIComponent(path),{...counterFetchOptions,mode:"no-cors"})).catch(()=>{});
 let dedicationTaps=0,lastDedicationTap=0;
 $("giftDedication").addEventListener("click",()=>{
  const now=performance.now();
@@ -856,21 +876,41 @@ $("giftDedication").addEventListener("click",()=>{
 async function showVisitCount(){
  const dialog=$("visitDialog"), count=$("visitCount"), note=$("visitNote");
  if(dialog.open)return;
- count.textContent="…";note.textContent="Seit Aktivierung der Statistik.";dialog.showModal();
+ count.textContent="…";note.textContent="Seit Trennung der Zähler.";dialog.showModal();
+ const counterPath=await counterPathPromise;
+ $("visitScope").textContent=counterPath===generalCounterPath?"Allgemeine Aufrufe":"Aufrufe · "+counterPath.split("/").at(-1).replace("geschenk-","Geschenk ");
  if(!isPublished){count.textContent="–";note.textContent="Der Live-Zähler ist nur auf der veröffentlichten Webseite aktiv.";return;}
  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),8000);
  try{
-  const r=await fetch(counterOrigin+"/counter/"+encodeURIComponent(counterPath)+".json?start=2026-12-28",{...counterFetchOptions,signal:controller.signal});
+  const r=await fetch(counterOrigin+"/counter/"+encodeURIComponent(counterPath)+".json?start="+counterStart,{...counterFetchOptions,signal:controller.signal});
   if(r.status===404){count.textContent="–";note.textContent="Noch keine Zählung verfügbar. Bitte später erneut versuchen.";return;}
   if(!r.ok)throw Error("counter unavailable");
   const data=await r.json();
   if(typeof data.count!=="string"||!/^[0-9][0-9.,\s]*$/.test(data.count))throw Error("invalid count");
-  count.textContent=data.count;note.textContent="Seit Aktivierung der Statistik · bis zu 4 Stunden verzögert.";
+  count.textContent=data.count;note.textContent="Seit Trennung der Zähler · bis zu 4 Stunden verzögert.";
  }catch{count.textContent="–";note.textContent="Der Zähler ist momentan nicht erreichbar.";}
  finally{clearTimeout(timeout);}
 }
 render(currentDay());
 loadModel();
+// iOS home-screen web apps can resume a frozen document without reloading it.
+document.addEventListener("visibilitychange",()=>{
+ if(document.visibilityState==="visible"){lastForegroundDate=todayDay();render(currentDay());}
+});
+window.addEventListener("pageshow",event=>{
+ if(event.persisted){lastForegroundDate=todayDay();render(currentDay());}
+});
+// Fallback for a foreground focus after a date change if visibility events were missed.
+let lastForegroundDate=todayDay();
+function checkForegroundDate(){
+ const day=todayDay();
+ if(day!==lastForegroundDate&&document.visibilityState==="visible"){
+  lastForegroundDate=day;
+  render(currentDay());
+ }
+}
+window.addEventListener("focus",checkForegroundDate);
+
 </script></body></html>
 
 
